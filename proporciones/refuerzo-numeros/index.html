@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Números para comparar, repartir y comprar | Biblioteca</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="leccion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#leccion">Ir a la lección</a>
+  <nav class="breadcrumb" aria-label="Navegación">
+    <a href="../../index.html">Reino Matemático</a><span aria-hidden="true">/</span>
+    <a href="../biblioteca.html">Biblioteca de las Proporciones</a>
+  </nav>
+  <header class="portada">
+    <img src="../../iconos_web/biblioteca.png" alt="" width="64" height="64">
+    <p class="eyebrow">Biblioteca · Matemática · 8.º EBI</p>
+    <h1>Números para comparar,<br>repartir y comprar</h1>
+    <p>Observa, prueba y explica con tus palabras.</p>
+    <p class="instruccion">Trabaja un paso por vez. Lee el ejemplo, usa los dibujos y resuelve.
+      Puedes volver a intentar. Anota en tu cuaderno las respuestas y los dibujos que te ayuden.</p>
+    <button type="button" class="secundario imprimir">Imprimir la lección</button>
+  </header>
+  <div class="layout">
+    <nav class="pasos" aria-label="Pasos de la lección">
+      <a href="#recta">1. Ubica y ordena</a>
+      <a href="#fracciones">2. Compara y pinta</a>
+      <a href="#equivalencias">3. Cambia la escritura</a>
+      <a href="#porcentajes">4. Busca una parte</a>
+      <a href="#cantina">5. Revisa tu saldo</a>
+      <a href="#cierre">6. Vuelve a probar</a>
+    </nav>
+    <main id="leccion">
+      <p class="ubicacion" id="ubicacion" aria-live="polite"></p>
+      <noscript><p class="idea">Activa JavaScript para pintar y comprobar tus respuestas. Puedes leer los ejemplos y resolver las consignas en tu cuaderno.</p></noscript>
+
+      <section class="paso" id="recta" aria-labelledby="titulo-recta">
+        <p class="eyebrow">Paso 1</p><h2 id="titulo-recta" tabindex="-1">Ubica y ordena números</h2>
+        <div class="idea"><strong>La recta tiene un orden.</strong> Cada marca representa un número.
+          Al avanzar hacia la derecha, los números aumentan. El 0 separa los negativos de los positivos.</div>
+        <figure class="dibujo">
+          <div data-recta="enteros"></div>
+          <figcaption>Las marcas están a igual distancia: cada salto vale 1.</figcaption>
+        </figure>
+        <div class="ejemplo"><h3>Observa un ejemplo</h3>
+          <p>−3 está a la izquierda de −1. Por eso, <strong>−3 &lt; −1</strong>.</p>
+          <p>Lee: «menos tres es menor que menos uno».</p>
+          <p>En <strong>−2 &lt; 0 &lt; 3</strong>, los números están ordenados de menor a mayor.</p>
+        </div>
+        <div class="practica" data-ejercicios="recta"></div>
+        <p class="cuaderno"><strong>En tu cuaderno:</strong> dibuja la recta y señala −4, −1, 0 y 2. Encierra el mayor.</p>
+      </section>
+
+      <section class="paso" id="fracciones" aria-labelledby="titulo-fracciones">
+        <p class="eyebrow">Paso 2</p><h2 id="titulo-fracciones" tabindex="-1">Compara y pinta fracciones</h2>
+        <div class="idea"><strong>Primero reconoce el entero.</strong> En estos dibujos, cada rectángulo completo es un entero.
+          Para comparar, los enteros deben tener el mismo tamaño y sus partes deben ser iguales dentro de cada dibujo.</div>
+        <div class="ejemplo"><h3>Una mitad y un cuarto</h3>
+          <div class="comparacion">
+            <figure><div data-barra="1/2"></div><figcaption>1/2: una de dos partes iguales</figcaption></figure>
+            <figure><div data-barra="1/4"></div><figcaption>1/4: una de cuatro partes iguales</figcaption></figure>
+          </div>
+          <p>La mitad ocupa más superficie que el cuarto: <strong>1/2 &gt; 1/4</strong>.</p>
+          <p>Al dividir el mismo entero en más partes iguales, cada parte es más pequeña.</p>
+        </div>
+        <div class="practica" data-ejercicios="fracciones"></div>
+        <article class="ejercicio pintar" data-pintar="cuartos" data-total="4" data-objetivo="3">
+          <h3>Pinta tres cuartos</h3><p>Toca <strong>3 de las 4 partes iguales</strong>. Toca otra vez para borrar.</p>
+          <div class="mosaico" role="group" aria-label="Rectángulo dividido en cuatro partes iguales"></div>
+          <p class="cuenta" aria-live="polite">Pintaste 0 de 4 partes.</p>
+          <button type="button" class="comprobar-pintura">Comprobar</button>
+          <button type="button" class="borrar-pintura secundario">Borrar pintura</button>
+          <p class="feedback" role="status"></p>
+        </article>
+        <div class="comparacion">
+          <figure><div data-barra="2/4"></div><figcaption>2/4 del entero</figcaption></figure>
+          <figure><div data-barra="1/2"></div><figcaption>1/2 del mismo entero</figcaption></figure>
+        </div>
+        <p>Estas dos partes pintadas ocupan lo mismo: <strong>2/4 = 1/2</strong>. Son fracciones equivalentes.</p>
+        <p class="cuaderno"><strong>En tu cuaderno:</strong> dibuja dos rectángulos iguales. Pinta 1/3 en uno y 2/3 en el otro. Escribe cuál es mayor.</p>
+      </section>
+
+      <section class="paso" id="equivalencias" aria-labelledby="titulo-equivalencias">
+        <p class="eyebrow">Paso 3</p><h2 id="titulo-equivalencias" tabindex="-1">Un número, distintas escrituras</h2>
+        <div class="idea">Una fracción, un decimal y un porcentaje pueden indicar <strong>la misma parte de un entero</strong>.
+          El entero completo corresponde a 1 y al 100 %.</div>
+        <div class="equivalencias">
+          <article><div data-barra="1/2"></div><h3>La mitad</h3><p>1/2 = 0,5 = 50 %</p></article>
+          <article><div data-barra="1/4"></div><h3>Un cuarto</h3><p>1/4 = 0,25 = 25 %</p></article>
+          <article><div data-barra="3/4"></div><h3>Tres cuartos</h3><p>3/4 = 0,75 = 75 %</p></article>
+        </div>
+        <div class="ejemplo"><h3>También puedes dividir</h3>
+          <p>En 1/4, divide el número de arriba entre el de abajo: <strong>1 ÷ 4 = 0,25</strong>.</p>
+          <p>Para expresar ese decimal como porcentaje: <strong>0,25 × 100 = 25</strong>. Escribe <strong>25 %</strong>.</p>
+          <p>Para volver: <strong>25 ÷ 100 = 0,25</strong>.</p>
+        </div>
+        <figure class="dibujo"><div data-recta="racionales"></div><figcaption>0,25 está entre 0 y 0,5. No está entre 2 y 3.</figcaption></figure>
+        <div class="practica" data-ejercicios="equivalencias"></div>
+        <p class="cuaderno"><strong>En tu cuaderno:</strong> copia las tres equivalencias con su dibujo. Añade 1/10 = 0,1 = 10 %.</p>
+      </section>
+
+      <section class="paso" id="porcentajes" aria-labelledby="titulo-porcentajes">
+        <p class="eyebrow">Paso 4</p><h2 id="titulo-porcentajes" tabindex="-1">El porcentaje es una parte de un total</h2>
+        <div class="idea"><strong>Busca primero el total.</strong> En «25 % de 20», el total es 20.
+          El 25 % indica qué parte buscar: un cuarto. No indica que la respuesta sea 25.</div>
+        <div class="ejemplo"><h3>Construye el 25 % de 20</h3>
+          <p>Estas 20 fichas representan el total. Están repartidas en cuatro grupos iguales de cinco.</p>
+          <div class="grupos-fichas" aria-label="Veinte fichas, repartidas en cuatro grupos iguales de cinco">
+            <div class="grupo elegido"><span>1/4 del total</span><div>● ● ● ● ●</div><b>5 fichas</b></div>
+            <div class="grupo"><span>1/4 del total</span><div>○ ○ ○ ○ ○</div><b>5 fichas</b></div>
+            <div class="grupo"><span>1/4 del total</span><div>○ ○ ○ ○ ○</div><b>5 fichas</b></div>
+            <div class="grupo"><span>1/4 del total</span><div>○ ○ ○ ○ ○</div><b>5 fichas</b></div>
+          </div>
+          <p>Un grupo es un cuarto: <strong>20 ÷ 4 = 5</strong>. Entonces, <strong>25 % de 20 = 5</strong>.</p>
+          <p>Comprueba la idea: un cuarto de 20 es menor que la mitad de 20, que es 10.</p>
+        </div>
+        <article class="ejercicio pintar" data-pintar="porcentaje" data-total="20" data-objetivo="5">
+          <h3>Ahora píntalo tú</h3><p>Pinta el <strong>25 % de estas 20 casillas iguales</strong>. El rectángulo completo representa las 20 casillas.</p>
+          <div class="mosaico veinte" role="group" aria-label="Rectángulo con veinte casillas iguales"></div>
+          <p class="cuenta" aria-live="polite">Pintaste 0 de 20 casillas.</p>
+          <button type="button" class="comprobar-pintura">Comprobar</button>
+          <button type="button" class="borrar-pintura secundario">Borrar pintura</button>
+          <p class="feedback" role="status"></p>
+        </article>
+        <table class="tabla-referencia"><caption>Tres partes que puedes reconocer</caption>
+          <thead><tr><th>Porcentaje</th><th>Parte del total</th><th>Cómo buscarla</th></tr></thead>
+          <tbody><tr><td>50 %</td><td>La mitad</td><td>Divide el total entre 2.</td></tr>
+          <tr><td>25 %</td><td>Un cuarto</td><td>Divide el total entre 4.</td></tr>
+          <tr><td>10 %</td><td>Un décimo</td><td>Divide el total entre 10.</td></tr></tbody>
+        </table>
+        <div class="practica" data-ejercicios="porcentajes"></div>
+        <p class="cuaderno"><strong>En tu cuaderno:</strong> dibuja 12 fichas, repártelas en cuatro grupos iguales y señala el 25 %. Explica cómo lo encontraste.</p>
+      </section>
+
+      <section class="paso" id="cantina" aria-labelledby="titulo-cantina">
+        <p class="eyebrow">Paso 5</p><h2 id="titulo-cantina" tabindex="-1">Dinero en la cantina</h2>
+        <div class="idea"><strong>Lee qué se está contando.</strong> El vuelto es el dinero que recibes al pagar de más.
+          El saldo de tu cuenta indica si tienes dinero a favor o si debes.</div>
+        <div class="ejemplo"><h3>Compras y recibes vuelto</h3>
+          <div class="ticket"><p>Un jugo <strong>$35</strong></p><p>Entregas <strong>$50</strong></p></div>
+          <p>De $35 a $40 faltan $5. De $40 a $50 faltan $10.</p>
+          <div class="saltos" role="img" aria-label="De 35 a 40, más 5; de 40 a 50, más 10"><b>35</b><span>+5 →</span><b>40</b><span>+10 →</span><b>50</b></div>
+          <p>El vuelto es <strong>$15</strong>: 50 − 35 = 15.</p>
+        </div>
+        <div class="practica" data-ejercicios="vuelto"></div>
+        <div class="ejemplo"><h3>Una cuenta con deudas y dinero a favor</h3>
+          <p>En esta cuenta de cantina puedes comprar fiado. Un saldo negativo indica deuda; un saldo positivo indica dinero a favor. El 0 significa que no debes ni tienes dinero a favor.</p>
+          <table class="cuenta-cantina"><caption>Sigue el saldo después de cada movimiento</caption>
+            <thead><tr><th>Qué ocurre</th><th>Movimiento</th><th>Saldo</th></tr></thead>
+            <tbody><tr><td>Empiezas sin deuda ni dinero a favor.</td><td>Sin movimiento</td><td>$0</td></tr>
+            <tr><td>Compras fiado por $20.</td><td>−$20</td><td>−$20: debes $20.</td></tr>
+            <tr><td>Pagas $15 de esa deuda.</td><td>+$15</td><td>−$5: todavía debes $5.</td></tr>
+            <tr><td>Entregas otros $10 y quedan en la cuenta.</td><td>+$10</td><td>+$5: tienes $5 a favor.</td></tr></tbody>
+          </table>
+          <p>Al pagar una deuda, el saldo aumenta: <strong>−20 + 15 = −5</strong>. No debes $35.</p>
+          <p>La deuda es de $5; el saldo se escribe <strong>−$5</strong>.</p>
+        </div>
+        <div class="practica" data-ejercicios="deudas"></div>
+        <p class="cuaderno"><strong>En tu cuaderno:</strong> empieza con saldo 0. Compra fiado por $30 y luego paga $20. Escribe cada saldo y explica cuánto debes al final.</p>
+      </section>
+
+      <section class="paso" id="cierre" aria-labelledby="titulo-cierre">
+        <p class="eyebrow">Paso 6</p><h2 id="titulo-cierre" tabindex="-1">Vuelve a probar</h2>
+        <p>Intenta resolver antes de volver a los ejemplos. Si necesitas un dibujo, hazlo.</p>
+        <div class="practica" data-ejercicios="cierre"></div>
+        <div class="idea"><strong>Para conversar en clase:</strong> elige una respuesta y explica cómo la pensaste.
+          Señala también una consigna en la que todavía necesites ayuda. Lleva tus intentos en el cuaderno.</div>
+        <p>Completar esta práctica no reemplaza los minicontroles de clase.</p>
+      </section>
+      <nav class="recorrido" aria-label="Continuar la lección">
+        <button type="button" id="anterior" class="secundario">← Paso anterior</button>
+        <button type="button" id="siguiente">Paso siguiente →</button>
+      </nav>
+    </main>
+  </div>
+  <footer>
+    <p><strong>Autora pedagógica:</strong> Gabriela Michelle Fernández</p>
+    <p>Reino Matemático. Crónicas de los Exploradores de 8.º · Liceo de Médanos · 2026</p>
+    <a href="../biblioteca.html">← Volver a la Biblioteca</a>
+  </footer>
+</body>
+</html>

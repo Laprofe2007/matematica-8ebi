@@ -1,5 +1,12 @@
 # ROADMAP — Reinos Matemáticos 2026
 
+## 2026-12-08 · Publicación autorizada de las mejoras de Biblioteca
+
+- Tanda autorizada por Gabriela tras revisión: lectura de proporcionalidad inversa independiente con acceso desde Biblioteca, lectura de letras/expresiones/paréntesis con el video de Troncho y Poncho `h2ZaKGr-IF8` al final, e infografía corregida a tres manzanas y seis naranjas con equivalentes `6:12 ↔ 3:6`. PNG original conservado. La lectura existente de directa y los cuatro videos de Proporciones no se redistribuyen ni modifican.
+- Lista cerrada: `proporciones/biblioteca.html`, `proporciones/lecturas/proporcionalidad-inversa.html`, `proporciones/lecturas/biblioteca-lectura.css`, `algebra-funciones/biblioteca/index.html`, `algebra-funciones/biblioteca/lectura_lenguaje_algebraico.html`, `imagenes para ejercicios/razones_comparacion_corregida.svg`, y esta entrada en ROADMAP/CHANGELOG. Sin materiales de evaluación ni otros cambios pendientes de S8/S9. Créditos y enlaces existentes conservados.
+- Verificado antes de publicar: ocho vistas Chrome a 1440/390 px, imágenes y enlaces locales correctos, sin desbordes ni errores JavaScript; cálculos de tabla y gráfica, equivalencias y seis naranjas revisados. Código de los cuatro iframe originales cotejado literalmente. Todos los archivos de S7/S8/S9, refuerzo aprobado y PNG original conservados por SHA-256. La reproducción de YouTube desde archivos locales no se presenta como verificada; la comprobación pública se registra al terminar el despliegue.
+- Respaldos locales cotejados y manifiesto fuera del Reino: `C:/Users/funti/.codex/.chatgpt-projects/g-p-6aca552390f88191a5337e30164ae8d8/tmp/publicacion_bibliotecas_20261208/respaldo/`. Estado previo de GitHub: `6879d14675771a0c6dc4e93e87dc3b368da12bac`. Reversión: revertir solo el commit de esta tanda sobre la versión vigente, conservando los cambios locales ajenos; sin restablecimientos globales ni force push. Conservar el PNG original y esta historia. No se modifica CREA ni el maestro APE.
+
 ## Refuerzo 20261207-pdf2 · 07/12/2026 · actualización publicada y verificada
 
 - Gabriela revisó, aprobó y autorizó publicar los cuatro archivos actuales del refuerzo: `proporciones/refuerzo-numeros/index.html`, `registro.js`, `leccion.js` y `estilo.css`, junto con esta documentación y CHANGELOG. Se publican sin reconstruirlos ni modificar sus contenidos aprobados. La Biblioteca ya tiene un único acceso y no necesita otra edición.

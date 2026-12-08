@@ -1,5 +1,9 @@
 # CHANGELOG — Reinos Matemáticos 2026
 
+## 2026-12-08 · Indicación breve antes de los botones
+
+- Por pedido textual de Gabriela se reemplaza únicamente el párrafo de orientación por «Estudia las dos relaciones de proporcionalidad: directa e inversa.». Sin cambios en enlaces, videos, estilos ni otros contenidos. Respaldo local: `C:/Users/funti/.codex/.chatgpt-projects/g-p-6aca552390f88191a5337e30164ae8d8/tmp/indicacion_breve_20261208/biblioteca-anterior.html`. Reversión: restaurar solo ese párrafo o revertir el commit de esta corrección conservando cambios ajenos.
+
 ## 2026-12-08 · Descripción de accesos y subtítulos de proporcionalidad
 
 - A pedido de Gabriela se añade una indicación antes de los botones de directa/inversa que describe qué se encontrará en cada página. El subtítulo comparativo queda «Diferencias entre directa e inversa», sin «Video —». La revisión de esa Biblioteca y sus dos subpáginas también sustituye «Video principal (mirar obligatoriamente)» por «Primeras ideas de proporcionalidad», «Video — Proporcionalidad directa» por «Un ejemplo de proporcionalidad directa» y «Video de la Biblioteca» por «Ejemplos cotidianos de proporcionalidad inversa». La indicación obligatoria del introductorio se conserva en una consigna junto al recurso.

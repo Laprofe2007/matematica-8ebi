@@ -1,5 +1,12 @@
 # ROADMAP — Reinos Matemáticos 2026
 
+## 2026-12-08 · Directa e inversa como subpáginas, sin videos repetidos
+
+- Por pedido expreso de Gabriela se separan directa e inversa: Biblioteca ofrece dos botones dentro de la sección existente `#proporcionalidad`, conservando las anclas anteriores. La explicación y el video de directa se trasladan sin reescribir a `proporciones/lecturas/proporcionalidad-directa.html`. La lectura de inversa mantiene su contenido y su único video; se retira la copia del video de la página principal. Enlaces de retorno y entre lecturas; frase de inversa actualizada para no indicar que su video está duplicado en Biblioteca.
+- Distribución única de los cuatro iframe originales: introducción `UOz6Za4EB-k` y comparación `Gm7KWLdtCaY` en Biblioteca; directa `nP9SwAqhVTI` en su subpágina; inversa `S_dmdGX8rw8` en la suya. Código de los cuatro iframe conservado literalmente, incluidos URLs, permisos y referrerpolicy; CSS compartido sin cambios. Razones, introducción, interés simple, infografía corregida y Álgebra permanecen intactos.
+- Verificado antes de publicar: seis vistas a 1440/390 px, imágenes y enlaces locales correctos, sin desbordes ni errores JavaScript; cuatro videos únicos cotejados con los originales. Lista cerrada de esta tanda: `proporciones/biblioteca.html`, `proporciones/lecturas/proporcionalidad-directa.html`, `proporciones/lecturas/proporcionalidad-inversa.html` y esta entrada en ROADMAP/CHANGELOG. Los demás cambios locales quedan fuera.
+- Respaldos locales cotejados: `C:/Users/funti/.codex/.chatgpt-projects/g-p-6aca552390f88191a5337e30164ae8d8/tmp/separar_proporcionalidad_20261208/respaldo/`. Estado público previo `944abc977f7ade11104f1eca392b64b73d16d741`. Para revertir esta tanda, revertir solo su commit conservando cambios ajenos; como reversión local, restaurar Biblioteca e inversa desde las copias y retirar únicamente la subpágina nueva de directa si no tiene otros usos. Conservar el historial; sin restablecimientos globales, force push ni cambios en CREA/maestro APE.
+
 ## 2026-12-08 · Publicación autorizada de las mejoras de Biblioteca
 
 - Tanda autorizada por Gabriela tras revisión: lectura de proporcionalidad inversa independiente con acceso desde Biblioteca, lectura de letras/expresiones/paréntesis con el video de Troncho y Poncho `h2ZaKGr-IF8` al final, e infografía corregida a tres manzanas y seis naranjas con equivalentes `6:12 ↔ 3:6`. PNG original conservado. La lectura existente de directa y los cuatro videos de Proporciones no se redistribuyen ni modifican.

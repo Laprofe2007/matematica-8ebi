@@ -1,5 +1,10 @@
 # ROADMAP — Reinos Matemáticos 2026
 
+## 2026-12-08 · Descripción de accesos y subtítulos de proporcionalidad
+
+- A pedido de Gabriela se añade una indicación antes de los botones de directa/inversa que describe qué se encontrará en cada página. El subtítulo comparativo queda «Diferencias entre directa e inversa», sin «Video —». La revisión de esa Biblioteca y sus dos subpáginas también sustituye «Video principal (mirar obligatoriamente)» por «Primeras ideas de proporcionalidad», «Video — Proporcionalidad directa» por «Un ejemplo de proporcionalidad directa» y «Video de la Biblioteca» por «Ejemplos cotidianos de proporcionalidad inversa». La indicación obligatoria del introductorio se conserva en una consigna junto al recurso.
+- Solo cambian los tres HTML de proporcionalidad y el registro de la tanda. Cuatro iframe únicos conservados literalmente, junto con sus URLs, atributos, imágenes, créditos y estilos. No se modifican Álgebra, infografías, refuerzo ni otros cambios pendientes. Reversión: restaurar únicamente esos tres HTML desde el respaldo local cotejado `C:/Users/funti/.codex/.chatgpt-projects/g-p-6aca552390f88191a5337e30164ae8d8/tmp/subtitulos_biblioteca_20261208/respaldo/` o revertir solo el commit de esta tanda preservando cambios ajenos. Conservar la historia; sin cambios en CREA ni maestro APE.
+
 ## 2026-12-08 · Directa e inversa como subpáginas, sin videos repetidos
 
 - Por pedido expreso de Gabriela se separan directa e inversa: Biblioteca ofrece dos botones dentro de la sección existente `#proporcionalidad`, conservando las anclas anteriores. La explicación y el video de directa se trasladan sin reescribir a `proporciones/lecturas/proporcionalidad-directa.html`. La lectura de inversa mantiene su contenido y su único video; se retira la copia del video de la página principal. Enlaces de retorno y entre lecturas; frase de inversa actualizada para no indicar que su video está duplicado en Biblioteca.

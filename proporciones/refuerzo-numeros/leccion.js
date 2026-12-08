@@ -1,5 +1,5 @@
-/* Refuerzo de biblioteca. Sin datos personales, envíos ni calificaciones.
-   Las respuestas solo permanecen mientras esta página esté abierta. */
+/* Refuerzo de biblioteca. Sin envíos ni calificaciones.
+   registro.js guarda el avance local y permite descargar el trabajo. */
 'use strict';
 const actividades = {
   recta: [
@@ -75,28 +75,29 @@ document.querySelectorAll('[data-ejercicios]').forEach(contenedor=>{
       const texto=document.createElement('span');texto.textContent=o;label.append(input,texto);opciones.append(label);
     });field.append(opciones);}else{
       const label=document.createElement('label');label.htmlFor=`${id}-numero`;label.textContent='Tu respuesta'+(a.unidad?' ('+a.unidad+')':'');
-      const input=document.createElement('input');input.type='text';input.inputMode=a.numero<0?'text':'decimal';input.autocomplete='off';input.className='numero';input.id=`${id}-numero`;input.setAttribute('aria-describedby',id+'-feedback');field.append(label,input);
+      const input=document.createElement('input');input.type='text';input.inputMode=a.numero<0?'text':'decimal';input.autocomplete='off';input.maxLength=120;input.className='numero';input.id=`${id}-numero`;input.setAttribute('aria-describedby',id+'-feedback');field.append(label,input);
     }
     const boton=document.createElement('button');boton.type='submit';boton.textContent='Comprobar';
     const feedback=document.createElement('p');feedback.className='feedback';feedback.id=id+'-feedback';feedback.setAttribute('role','status');form.append(field,boton,feedback);
     form.addEventListener('submit',e=>{e.preventDefault();let correcto;
-      if(a.opciones){const elegido=form.querySelector('input:checked');if(!elegido){feedback.classList.remove('ok');feedback.textContent='Elige una respuesta antes de comprobar.';return;}correcto=elegido.value===a.correcta;}
-      else{const valor=leerNumero(form.querySelector('input').value);if(!Number.isFinite(valor)){feedback.classList.remove('ok');feedback.textContent='Escribe un número. Puedes usar coma o punto para los decimales.';return;}correcto=Math.abs(valor-a.numero)<1e-9;}
+      if(a.opciones){const elegido=form.querySelector('input:checked');if(!elegido){feedback.classList.remove('ok');feedback.textContent='Elige una respuesta antes de comprobar.';window.RegistroLeccion?.intento(id,'sin respuesta',feedback.textContent);return;}correcto=elegido.value===a.correcta;}
+      else{const valor=leerNumero(form.querySelector('input').value);if(!Number.isFinite(valor)){feedback.classList.remove('ok');feedback.textContent='Escribe un número. Puedes usar coma o punto para los decimales.';window.RegistroLeccion?.intento(id,'formato no válido',feedback.textContent);return;}correcto=Math.abs(valor-a.numero)<1e-9;}
       respuesta(feedback,correcto,correcto?a.bien:a.ayuda);
+      window.RegistroLeccion?.intento(id,correcto?'correcta':'para revisar',feedback.textContent);
     });
-    form.addEventListener('input',()=>{feedback.textContent='';feedback.classList.remove('ok');});contenedor.append(form);
+    form.addEventListener('input',()=>{feedback.textContent='';feedback.classList.remove('ok');window.RegistroLeccion?.cambio(id);});contenedor.append(form);
   });
 });
 document.querySelectorAll('[data-pintar]').forEach(panel=>{
   const total=Number(panel.dataset.total),objetivo=Number(panel.dataset.objetivo),mosaico=panel.querySelector('.mosaico'),cuenta=panel.querySelector('.cuenta'),feedback=panel.querySelector('.feedback');
-  function actualizar(){const n=mosaico.querySelectorAll('[aria-pressed="true"]').length;cuenta.textContent=`Pintaste ${n} de ${total} ${total===20?'casillas':'partes'}.`;feedback.textContent='';feedback.classList.remove('ok');}
+  function actualizar(){const n=mosaico.querySelectorAll('[aria-pressed="true"]').length;cuenta.textContent=`Pintaste ${n} de ${total} ${total===20?'casillas':'partes'}.`;feedback.textContent='';feedback.classList.remove('ok');window.RegistroLeccion?.cambio('pintura-'+panel.dataset.pintar);}
   for(let i=0;i<total;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',`${total===20?'Casilla':'Parte'} ${i+1}`);b.addEventListener('click',()=>{const activo=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(activo));b.textContent=activo?'✓':'';actualizar();});mosaico.append(b);}
-  panel.querySelector('.comprobar-pintura').addEventListener('click',()=>{const n=mosaico.querySelectorAll('[aria-pressed="true"]').length;respuesta(feedback,n===objetivo,n===objetivo?(total===20?'5 de 20 casillas representan un cuarto del total: 25 %.':'Pintaste 3 de 4 partes iguales: 3/4.'):(total===20?'El total es 20. Un cuarto se obtiene al repartir esas 20 casillas en cuatro grupos iguales.':'El número de abajo indica cuatro partes iguales; el de arriba indica cuántas pintar.'));});
+  panel.querySelector('.comprobar-pintura').addEventListener('click',()=>{const n=mosaico.querySelectorAll('[aria-pressed="true"]').length;respuesta(feedback,n===objetivo,n===objetivo?(total===20?'5 de 20 casillas representan un cuarto del total: 25 %.':'Pintaste 3 de 4 partes iguales: 3/4.'):(total===20?'El total es 20. Un cuarto se obtiene al repartir esas 20 casillas en cuatro grupos iguales.':'El número de abajo indica cuatro partes iguales; el de arriba indica cuántas pintar.'));window.RegistroLeccion?.intento('pintura-'+panel.dataset.pintar,n===objetivo?'correcta':'para revisar',feedback.textContent);});
   panel.querySelector('.borrar-pintura').addEventListener('click',()=>{mosaico.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='';});actualizar();});
 });
 
 const secciones=[...document.querySelectorAll('.paso')],enlaces=[...document.querySelectorAll('.pasos a')];let actual=0;
-function mostrar(i,enfocar=false){actual=Math.max(0,Math.min(i,secciones.length-1));secciones.forEach((s,j)=>s.hidden=j!==actual);enlaces.forEach((a,j)=>{if(j===actual)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});document.querySelector('#ubicacion').textContent=`Paso ${actual+1} de ${secciones.length}`;document.querySelector('#anterior').disabled=actual===0;document.querySelector('#siguiente').disabled=actual===secciones.length-1;if(enfocar)secciones[actual].querySelector('h2').focus();}
+function mostrar(i,enfocar=false){actual=Math.max(0,Math.min(i,secciones.length-1));secciones.forEach((s,j)=>s.hidden=j!==actual);enlaces.forEach((a,j)=>{if(j===actual)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});document.querySelector('#ubicacion').textContent=`Paso ${actual+1} de ${secciones.length}`;document.querySelector('#anterior').disabled=actual===0;document.querySelector('#siguiente').disabled=actual===secciones.length-1;window.RegistroLeccion?.paso(secciones[actual].id);if(enfocar)secciones[actual].querySelector('h2').focus();}
 function desdeHash(enfocar){const i=secciones.findIndex(s=>'#'+s.id===location.hash);mostrar(i<0?0:i,enfocar);}
 enlaces.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#'+secciones[i].id);mostrar(i,true);}));
 document.querySelector('#anterior').addEventListener('click',()=>{mostrar(actual-1,true);history.replaceState(null,'','#'+secciones[actual].id);});
@@ -104,3 +105,9 @@ document.querySelector('#siguiente').addEventListener('click',()=>{mostrar(actua
 window.addEventListener('hashchange',()=>desdeHash(true));
 document.querySelectorAll('.imprimir').forEach(b=>b.addEventListener('click',()=>window.print()));
 document.body.classList.add('con-js');desdeHash(false);
+if(window.RegistroLeccion){
+  window.RegistroLeccion.iniciar({mostrarPaso:id=>{const i=secciones.findIndex(s=>s.id===id);if(i>=0){mostrar(i);history.replaceState(null,'','#'+id);}}});
+}else{
+  document.querySelector('#estado-guardado').textContent='No se pudo cargar el guardado ni la descarga. Recarga la página; mientras tanto, conserva tus respuestas en el cuaderno.';
+  document.querySelectorAll('.descargar-trabajo,.guardar-pdf').forEach(b=>b.disabled=true);
+}

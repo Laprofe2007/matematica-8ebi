@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Números para comparar, repartir y comprar | Biblioteca</title>
-  <link rel="stylesheet" href="estilo.css">
-  <script src="leccion.js" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=20261207-pdf2">
+  <script src="registro.js?v=20261207-pdf2" defer></script>
+  <script src="leccion.js?v=20261207-pdf2" defer></script>
 </head>
 <body>
   <a class="skip" href="#leccion">Ir a la lección</a>
@@ -22,6 +23,28 @@
       Puedes volver a intentar. Anota en tu cuaderno las respuestas y los dibujos que te ayuden.</p>
     <button type="button" class="secundario imprimir">Imprimir la lección</button>
   </header>
+  <section class="trabajo" aria-labelledby="titulo-trabajo">
+    <h2 id="titulo-trabajo">Tu trabajo</h2>
+    <div id="recuperar-trabajo" hidden>
+      <p id="trabajo-encontrado"></p>
+      <div class="acciones-trabajo">
+        <button type="button" id="continuar-trabajo">Continuar mi trabajo</button>
+        <button type="button" id="nuevo-desde-inicio" class="secundario">Comenzar un trabajo nuevo</button>
+      </div>
+    </div>
+    <div id="datos-trabajo" hidden>
+      <label for="nombre-estudiante">Escribe tu nombre</label>
+      <input type="text" id="nombre-estudiante" maxlength="80" autocomplete="off" spellcheck="false">
+      <p>El avance se guarda en este dispositivo y navegador. Al terminar, pulsa «Guardar mi trabajo en PDF» y elige «Guardar como PDF» en la impresión del navegador. Después adjunta el archivo en CREA o entrégalo por la vía indicada.</p>
+      <div class="acciones-trabajo">
+        <button type="button" class="guardar-pdf">Guardar mi trabajo en PDF</button>
+        <button type="button" class="descargar-trabajo secundario">Descargar en texto</button>
+        <button type="button" id="nuevo-trabajo" class="secundario">Comenzar otro trabajo</button>
+      </div>
+    </div>
+    <p id="estado-guardado" role="status" aria-live="polite"></p>
+    <p id="estado-descarga" role="status" aria-live="polite"></p>
+  </section>
   <div class="layout">
     <nav class="pasos" aria-label="Pasos de la lección">
       <a href="#recta">1. Ubica y ordena</a>
@@ -167,6 +190,15 @@
         <div class="idea"><strong>Para conversar en clase:</strong> elige una respuesta y explica cómo la pensaste.
           Señala también una consigna en la que todavía necesites ayuda. Lleva tus intentos en el cuaderno.</div>
         <p>Completar esta práctica no reemplaza los minicontroles de clase.</p>
+        <div class="entrega">
+          <h3>Entrega tu trabajo</h3>
+          <p>Guarda el registro con tus preguntas, respuestas y áreas pintadas. En la impresión del navegador, elige «Guardar como PDF». Adjunta después el archivo en CREA o entrégalo por la vía indicada. Puedes guardar también trabajos con actividades pendientes.</p>
+          <div class="acciones-trabajo">
+            <button type="button" class="guardar-pdf">Guardar mi trabajo en PDF</button>
+            <button type="button" class="descargar-trabajo secundario">Descargar en texto</button>
+          </div>
+          <p>Descargar no significa enviar: completa también la entrega.</p>
+        </div>
       </section>
       <nav class="recorrido" aria-label="Continuar la lección">
         <button type="button" id="anterior" class="secundario">← Paso anterior</button>
